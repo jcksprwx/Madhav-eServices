@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-navy-950: #061024;
+  --color-navy-900: #0a1936;
+  --color-navy-800: #11264d;
+  --color-navy-700: #1a376d;
+  --color-navy-600: #23498f;
+  --color-navy-500: #2f60b8;
+  --color-navy-100: #e8effc;
+  --color-navy-50: #f3f7fe;
+
+  --color-saffron-600: #d9620b;
+  --color-saffron-500: #f97316;
+  --color-saffron-400: #fb923c;
+  --color-saffron-100: #ffedd5;
+  --color-saffron-50: #fff7ed;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-color: #061024;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.fintech-gradient {
+  background: linear-gradient(135deg, #0a1936 0%, #1a376d 55%, #23498f 100%);
+}
+
+.fintech-gradient-soft {
+  background: linear-gradient(135deg, rgba(10, 25, 54, 0.04) 0%, rgba(47, 96, 184, 0.08) 100%);
+}
+
+.dark .fintech-gradient-soft {
+  background: linear-gradient(135deg, rgba(26, 55, 109, 0.28) 0%, rgba(17, 38, 77, 0.18) 100%);
+}
+
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(10, 25, 54, 0.05), 0 1px 3px 0 rgba(10, 25, 54, 0.03);
+}
+
+.dark .card-surface {
+  background-color: #0d1f42;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+}
