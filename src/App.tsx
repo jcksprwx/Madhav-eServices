@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { LoadingScreen } from './components/LoadingScreen';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -26,6 +27,7 @@ const ScrollToTopOnNavigate: React.FC = () => {
 export function App() {
   return (
     <BrowserRouter>
+      <LoadingScreen />
       <ScrollToTopOnNavigate />
       <MainLayout>
         <Routes>
